@@ -32,13 +32,13 @@ export const Certifications: React.FC = () => {
     <section
       id="certifications"
       ref={sectionRef}
-      className="relative w-full text-gray-100 py-24 px-6 md:px-12 lg:px-20 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
+      className="relative w-full text-gray-100 py-20 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
     >
-      <div ref={titleRef} className="flex flex-col items-center text-center mb-12 z-10">
-        <span className="text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em] mb-2">
+      <div ref={titleRef} className="flex flex-col items-center text-center mb-10 md:mb-12 z-10">
+        <span className="text-[#a31515] font-bold uppercase text-xs sm:text-sm md:text-base tracking-[0.2em] mb-2">
           Verified Milestones
         </span>
-        <h2 className="text-4xl md:text-6xl font-black tracking-tight uppercase text-white text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight uppercase text-white text-center">
           CERTIFICATIONS &amp; ACHIEVEMENTS
         </h2>
         <div className="w-20 h-1.5 bg-[#a31515] mt-3 rounded-full" />
@@ -46,7 +46,7 @@ export const Certifications: React.FC = () => {
 
       <div ref={cardRef} className="relative w-full max-w-5xl z-10">
         <div className="red-halo" aria-hidden="true" />
-        <div className="glass glass-panel-card relative rounded-3xl p-7 md:p-10 flex flex-col gap-6">
+        <div className="glass glass-panel-card relative rounded-3xl p-5 sm:p-7 md:p-10 flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <span className="glass-chip-red w-12 h-12 rounded-2xl flex items-center justify-center text-white shrink-0">

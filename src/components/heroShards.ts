@@ -62,8 +62,8 @@ export const clampOffset = (v: number, size: number) => {
 export function plateLayout(w: number, h: number) {
   const mobile = w < 768;
   const left = mobile ? Math.min(Math.max(w * 0.05, 16), 22) : w * 0.055;
-  const top = Math.max(h * 0.085, mobile ? 84 : 96);
-  const height = mobile ? h * 0.5 : h - top - h * 0.085;
+  const top = Math.max(h * 0.085, mobile ? 76 : 96);
+  const height = mobile ? Math.min(h * 0.43, 360) : h - top - h * 0.085;
   return { left, top, width: w - left * 2, height, mobile };
 }
 

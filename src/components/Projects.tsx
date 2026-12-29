@@ -61,8 +61,9 @@ function computeGridCells(count: number, width: number, height: number, fov: num
   const viewW = viewH * aspect;
   const cols = aspect < 0.8 ? 2 : 3;
   const rows = Math.ceil(count / cols);
-  // Reserve only as much room as the heading really needs (about 250px from the top), so the cards can grow.
-  const topFrac = Math.min(0.42, Math.max(0.27, 250 / Math.max(height, 1)));
+  // Reserve only as much room as the heading really needs (~205px on mobile, ~250px on desktop), so the cards can grow.
+  const minHeaderPx = aspect < 0.8 ? 200 : 250;
+  const topFrac = Math.min(0.42, Math.max(0.27, minHeaderPx / Math.max(height, 1)));
   const topReserved = viewH * topFrac;
   const availH = viewH - topReserved - viewH * 0.02;
   const gap = Math.min(viewW, viewH) * 0.016;
@@ -761,7 +762,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       <span className="text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em] mb-2">
         Featured Works
       </span>
-      <h2 className="text-5xl md:text-7xl font-black tracking-tight uppercase text-white">
+      <h2 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight uppercase text-white">
         PROJECTS
       </h2>
       <div className="w-20 h-1.5 bg-[#a31515] mt-3 rounded-full" />
@@ -794,7 +795,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   ) : (
     <section id="projects" ref={containerRef} className="relative w-full text-gray-100 border-t border-white/5" style={{ height: '420vh' }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <div className="absolute inset-x-0 top-24 md:top-24 z-20 px-4 pointer-events-none">
+        <div className="absolute inset-x-0 top-20 md:top-24 z-20 px-4 pointer-events-none">
           {headerContent}
         </div>
         <div ref={canvasWrapRef} className="absolute inset-0 z-10" data-no-ripple aria-label="Featured projects" role="region" />

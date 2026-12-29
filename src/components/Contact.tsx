@@ -135,16 +135,16 @@ export const Contact: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full text-gray-100 py-28 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
+      className="relative w-full text-gray-100 py-20 md:py-28 px-4 sm:px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
     >
       {/* Section Title */}
-      <div ref={titleRef} className="flex flex-col items-center text-center mb-14 z-10">
-        <span className="text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em] mb-2 flex items-center gap-1.5">
-          <img src="/assets/icon.svg" alt="" aria-hidden="true" className="w-6 h-6 object-contain" />
+      <div ref={titleRef} className="flex flex-col items-center text-center mb-10 md:mb-14 z-10">
+        <span className="text-[#a31515] font-bold uppercase text-xs sm:text-sm md:text-base tracking-[0.2em] mb-2 flex items-center gap-1.5">
+          <img src="/assets/icon.svg" alt="" aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
           Get In Touch
         </span>
         <h2
-          className="text-5xl md:text-7xl font-black tracking-tight uppercase text-white"
+          className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight uppercase text-white"
         >
           CONTACT
         </h2>
@@ -211,7 +211,7 @@ export const Contact: React.FC = () => {
         <div className="red-halo" style={{ inset: '-14% -10%' }} aria-hidden="true" />
       <div
         ref={cardRef}
-        className="glass glass-panel-card w-full p-8 md:p-14 rounded-3xl relative z-10"
+        className="glass glass-panel-card w-full p-5 sm:p-8 md:p-14 rounded-3xl relative z-10"
       >
         {submitted ? (
           <div className="py-12 flex flex-col items-center text-center" role="status" aria-live="polite">
@@ -257,14 +257,14 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Direct Email Header Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full glass-chip flex items-center justify-center text-red-500">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full glass-chip flex items-center justify-center text-red-500 shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] uppercase font-mono tracking-wider text-gray-400 block">Direct Inquiries</span>
-                  <a href={`mailto:${SITE.email}`} className="text-sm md:text-base font-bold text-white hover:text-red-400 transition-colors">
+                  <a href={`mailto:${SITE.email}`} className="text-xs sm:text-sm md:text-base font-bold text-white hover:text-red-400 transition-colors break-all">
                     {SITE.email}
                   </a>
                 </div>
@@ -291,9 +291,9 @@ export const Contact: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex flex-col gap-2.5">
-                <label htmlFor="contact-name" className="text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="contact-name" className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
                   Name
                 </label>
                 <input
@@ -306,12 +306,12 @@ export const Contact: React.FC = () => {
                   value={formData.name}
                   onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Enter your name"
-                  className="w-full px-6 py-5 glass-input rounded-3xl text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3.5 sm:px-6 sm:py-5 glass-input rounded-2xl sm:rounded-3xl text-base sm:text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all disabled:opacity-60"
                 />
               </div>
 
-              <div className="flex flex-col gap-2.5">
-                <label htmlFor="contact-email" className="text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="contact-email" className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
                   Email
                 </label>
                 <input
@@ -324,13 +324,13 @@ export const Contact: React.FC = () => {
                   value={formData.email}
                   onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                   placeholder="you@domain.com"
-                  className="w-full px-6 py-5 glass-input rounded-3xl text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3.5 sm:px-6 sm:py-5 glass-input rounded-2xl sm:rounded-3xl text-base sm:text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all disabled:opacity-60"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              <label htmlFor="contact-message" className="text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="contact-message" className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
                 Message &amp; Opportunity Details
               </label>
               <textarea
@@ -338,11 +338,11 @@ export const Contact: React.FC = () => {
                 name="message"
                 required
                 disabled={isSubmitting}
-                rows={6}
+                rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                 placeholder="Share details about your internship, project collaboration, or inquiry..."
-                className="w-full px-6 py-5 glass-input rounded-3xl text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all resize-none disabled:opacity-60"
+                className="w-full px-4 py-3.5 sm:px-6 sm:py-5 glass-input rounded-2xl sm:rounded-3xl text-base sm:text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all resize-none disabled:opacity-60"
               />
             </div>
 

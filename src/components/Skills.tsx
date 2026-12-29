@@ -40,15 +40,15 @@ export const Skills: React.FC = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full text-gray-100 py-28 px-6 md:px-12 lg:px-20 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
+      className="relative w-full text-gray-100 py-20 md:py-28 px-4 sm:px-6 md:px-12 lg:px-20 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
     >
       {/* Section Title */}
-      <div ref={titleRef} className="flex flex-col items-center text-center mb-16 z-10">
-        <span className="text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em] mb-2">
+      <div ref={titleRef} className="flex flex-col items-center text-center mb-12 md:mb-16 z-10">
+        <span className="text-[#a31515] font-bold uppercase text-xs sm:text-sm md:text-base tracking-[0.2em] mb-2">
           What I Work With
         </span>
         <h2
-          className="text-5xl md:text-7xl font-black tracking-tight uppercase text-white"
+          className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight uppercase text-white"
         >
           TECHNICAL SKILLS
         </h2>

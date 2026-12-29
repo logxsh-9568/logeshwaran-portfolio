@@ -39,16 +39,16 @@ export const Services: React.FC = () => {
     <section
       id="opportunities"
       ref={sectionRef}
-      className="relative w-full text-gray-100 py-20 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
+      className="relative w-full text-gray-100 py-16 md:py-20 px-4 sm:px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-white/5"
     >
       {/* Section Title */}
-      <div ref={titleRef} className="flex flex-col items-center text-center mb-12 z-10">
+      <div ref={titleRef} className="flex flex-col items-center text-center mb-10 md:mb-12 z-10">
         <span className="text-[#a31515] font-bold uppercase text-[10px] md:text-xs tracking-[0.2em] mb-2 flex items-center gap-1.5">
           <img src="/assets/icon.svg" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
           Eager To Collaborate &amp; Build
         </span>
         <h2
-          className="text-3xl md:text-5xl font-black tracking-tight uppercase text-white"
+          className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight uppercase text-white"
         >
           OPPORTUNITIES &amp; COLLABORATION
         </h2>
@@ -71,7 +71,7 @@ export const Services: React.FC = () => {
                 </span>
 
                 {/* Name + price */}
-                <div className="flex-1 min-w-0 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
+                <div className="flex-1 min-w-0 pr-10 md:pr-0 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm md:text-xl text-gray-100 group-hover:text-[#ff334b] transition-colors">
                       {service.title}

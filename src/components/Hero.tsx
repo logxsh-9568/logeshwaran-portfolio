@@ -21,7 +21,7 @@ import {
 const IMG_HERO_RED = HERO.image;
 
 /** Horizontal position (0..1) of the subject inside the 16:9 hero image. */
-const SUBJECT_X = 0.69;
+const SUBJECT_X = 0.725;
 
 /* ───────────────────────── Reveal-on-scroll for the hero copy ───────────────────────── */
 function useRevealOnScroll(rootRef: React.RefObject<HTMLElement>, selector: string) {
@@ -335,12 +335,12 @@ export const Hero: React.FC = () => {
       const copy = copyRef.current;
       if (!copy) return;
       if (layout.mobile) {
-        const top = layout.top + layout.height + Math.min(h * 0.02, 16);
+        const top = layout.top + layout.height + Math.min(h * 0.015, 12);
         Object.assign(copy.style, {
           left: `${layout.left}px`,
           top: `${top}px`,
           width: `${layout.width}px`,
-          height: `${Math.max(h - top - h * 0.03, 180)}px`,
+          height: `${Math.max(h - top - h * 0.025, 220)}px`,
         });
       } else {
         Object.assign(copy.style, {
@@ -575,7 +575,7 @@ export const Hero: React.FC = () => {
             className="absolute rounded-[28px] overflow-hidden border border-white/10 shadow-glass"
             style={
               mobile
-                ? { left: 'clamp(16px, 5%, 22px)', right: 'clamp(16px, 5%, 22px)', top: 'max(8.5%, 84px)', height: '50%' }
+                ? { left: 'clamp(16px, 5%, 22px)', right: 'clamp(16px, 5%, 22px)', top: 'max(8.5%, 76px)', height: 'min(43%, 360px)' }
                 : { left: '5.5%', right: '5.5%', top: 'max(8.5%, 96px)', bottom: '8.5%' }
             }
           >
@@ -595,45 +595,45 @@ export const Hero: React.FC = () => {
         {/* Copy layer (positioned over the glass plate by the resize handler) */}
         <div
           ref={copyRef}
-          className="absolute flex items-center max-md:items-end will-change-transform pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
+          className="absolute flex items-center max-md:items-center will-change-transform pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
           style={
             useFallback
               ? mobile
-                ? { left: '4%', right: '4%', top: 'calc(max(8.5%, 84px) + 50% + 12px)', bottom: '3%' }
+                ? { left: '4%', right: '4%', top: 'calc(max(8.5%, 76px) + min(43%, 360px) + 10px)', bottom: '2.5%' }
                 : { left: '5.5%', right: '5.5%', top: 'max(8.5%, 96px)', bottom: '8.5%' }
               : { transformOrigin: '50% 50%' }
           }
         >
-          <div className="pl-[6%] pr-6 max-w-[min(56rem,94%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
-            <div data-hero-copy className="flex flex-col gap-2 sm:gap-3.5">
-              <span className="text-[#ff2a3b] font-bold uppercase text-[11px] sm:text-xs md:text-sm tracking-[0.25em]">
+          <div className="pl-[6%] pr-6 max-w-[min(56rem,94%)] max-md:max-w-full max-md:px-4 max-md:py-3 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/60 max-md:to-transparent">
+            <div data-hero-copy className="flex flex-col gap-1.5 sm:gap-3.5">
+              <span className="text-[#ff2a3b] font-bold uppercase text-[10px] sm:text-xs md:text-sm tracking-[0.16em] sm:tracking-[0.25em]">
                 {HERO.eyebrow}
               </span>
               <h1 className="text-white text-[clamp(1.65rem,6.5vw,2.5rem)] sm:text-[clamp(2.25rem,4.1vw,3.75rem)] font-black tracking-tight leading-none uppercase whitespace-nowrap drop-shadow-md">
                 {HERO.headline}
               </h1>
-              <div className="flex items-center gap-2 sm:gap-3 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-white font-extrabold text-xs sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">
                 <span>{HERO.roles[0]}</span>
                 <span className="text-[#ff2a3b] font-bold">/</span>
                 <span>{HERO.roles[1]}</span>
               </div>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg font-normal tracking-wide mt-1">
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg font-normal tracking-wide mt-0.5 sm:mt-1 leading-snug sm:leading-normal">
                 {HERO.tagline}
               </p>
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-3 sm:mt-6">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 mt-2.5 sm:mt-6">
                 <VenomButton href="#projects" variant="primary">
                   {HERO.primaryButton}
                 </VenomButton>
                 <a
                   href="#contact"
-                  className="glass glass-hover inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
+                  className="glass glass-hover inline-flex items-center justify-center px-4 py-2.5 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
                 >
                   {HERO.secondaryButton}
                 </a>
                 <a
                   href={SITE.resumeUrl}
                   download="Logeshwaran_R_Resume.pdf"
-                  className="glass glass-hover inline-flex items-center justify-center px-5 py-3 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-red-300 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
+                  className="glass glass-hover inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-red-300 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
                 >
                   {HERO.resumeButton}
                 </a>

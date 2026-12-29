@@ -177,19 +177,19 @@ export const Stats: React.FC = () => {
                 key={stat.id}
                 data-value={stat.value}
                 data-decimals={decimals}
-                className="stat-item px-6 py-12 md:px-8 md:py-20 lg:px-10"
+                className="stat-item px-6 py-8 md:px-8 md:py-20 lg:px-10"
               >
                 {/* label comes first in the DOM (dt before dd); flex-col-reverse puts the figure on top */}
-                <div className="stat-cq flex flex-col-reverse gap-6">
-                  <dt className="stat-label text-sm md:text-base font-semibold uppercase tracking-[0.16em] leading-snug text-gray-300">
+                <div className="stat-cq flex flex-col-reverse gap-4 md:gap-6 items-center text-center md:items-start md:text-left">
+                  <dt className="stat-label text-xs sm:text-sm md:text-base font-semibold uppercase tracking-[0.16em] leading-snug text-gray-300">
                     {stat.label}
                   </dt>
-                  <dd className="m-0">
+                  <dd className="m-0 flex flex-col items-center md:items-start">
                     <span className="sr-only">
                       {formatted}
                       {stat.suffix}
                     </span>
-                    <div aria-hidden="true" className="stat-fig font-black uppercase text-white">
+                    <div aria-hidden="true" className="stat-fig font-black uppercase text-white justify-center md:justify-start">
                       {/* the hidden copy reserves the final width so nothing reflows while counting; live digits sit flush right so the suffix always hugs them */}
                       <span className="relative inline-block">
                         <span className="invisible">{formatted}</span>
@@ -197,7 +197,7 @@ export const Stats: React.FC = () => {
                       </span>
                       <span className="stat-suffix">{stat.suffix}</span>
                     </div>
-                    <div className="stat-bar mt-6 w-12 h-1 bg-[#a31515] rounded-full origin-left" aria-hidden="true" />
+                    <div className="stat-bar mt-4 md:mt-6 w-12 h-1 bg-[#a31515] rounded-full origin-center md:origin-left" aria-hidden="true" />
                   </dd>
                 </div>
               </div>
